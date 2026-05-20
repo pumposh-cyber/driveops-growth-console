@@ -11,6 +11,7 @@ import {
   Clock,
   CheckCircle2,
   Zap,
+  PenLine,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -97,12 +98,13 @@ const principles = [
 ];
 
 const navLinks = [
-  { href: "/dashboard", label: "Operations Dashboard", icon: Zap, description: "Live at-risk orders, partner SLAs, Dasher assignments" },
-  { href: "/dasher-readiness", label: "Dasher Readiness", icon: Users, description: "Training, compliance, and certification status" },
-  { href: "/workflow", label: "Workflow Harness", icon: GitBranch, description: "Reusable platform primitives for specialized delivery" },
-  { href: "/metrics", label: "Metrics Dashboard", icon: BarChart3, description: "On-time, defect, intervention, and growth signals" },
-  { href: "/architecture", label: "Architecture View", icon: Layers, description: "System map from console to audit trail" },
-  { href: "/spec", label: "Product Spec", icon: CheckCircle2, description: "Full PRD with data model, API surface, and rollout" },
+  { href: "/dashboard", label: "Operations Dashboard", icon: Zap, description: "Live at-risk orders, partner SLAs, Dasher assignments", external: false },
+  { href: "/dasher-readiness", label: "Dasher Readiness", icon: Users, description: "Training, compliance, and certification status", external: false },
+  { href: "/workflow", label: "Workflow Harness", icon: GitBranch, description: "Reusable platform primitives for specialized delivery", external: false },
+  { href: "/metrics", label: "Metrics Dashboard", icon: BarChart3, description: "On-time, defect, intervention, and growth signals", external: false },
+  { href: "/architecture", label: "Architecture View", icon: Layers, description: "System map from console to audit trail", external: false },
+  { href: "/spec", label: "Product Spec", icon: CheckCircle2, description: "Full PRD with data model, API surface, and rollout", external: false },
+  { href: "/wireframe.html", label: "Wireframe Sketch Board", icon: PenLine, description: "Original design wireframe — interactive sketch board", external: true },
 ];
 
 export default function LandingPage() {
@@ -187,22 +189,26 @@ export default function LandingPage() {
       <section className="space-y-6">
         <h2 className="text-2xl font-semibold">Explore the Console</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {navLinks.map(({ href, label, icon: Icon, description }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group flex items-start gap-3 rounded-lg border border-border p-4 hover:bg-accent/50 transition-colors"
-            >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10">
-                <Icon className="h-4 w-4 text-primary" />
-              </div>
-              <div className="space-y-0.5">
-                <p className="text-sm font-medium group-hover:text-primary transition-colors">{label}</p>
-                <p className="text-xs text-muted-foreground">{description}</p>
-              </div>
-              <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 ml-auto self-center opacity-0 group-hover:opacity-100 transition-opacity" />
-            </Link>
-          ))}
+          {navLinks.map(({ href, label, icon: Icon, description, external }) => {
+            const cls = "group flex items-start gap-3 rounded-lg border border-border p-4 hover:bg-accent/50 transition-colors";
+            const inner = (
+              <>
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10">
+                  <Icon className="h-4 w-4 text-primary" />
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-sm font-medium group-hover:text-primary transition-colors">{label}</p>
+                  <p className="text-xs text-muted-foreground">{description}</p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 ml-auto self-center opacity-0 group-hover:opacity-100 transition-opacity" />
+              </>
+            );
+            return external ? (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+            ) : (
+              <Link key={href} href={href} className={cls}>{inner}</Link>
+            );
+          })}
         </div>
       </section>
 

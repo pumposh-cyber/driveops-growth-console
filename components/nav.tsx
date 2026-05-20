@@ -11,17 +11,19 @@ import {
   FileText,
   Zap,
   Activity,
+  PenLine,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/", label: "Overview", icon: Zap },
-  { href: "/dashboard", label: "Operations", icon: LayoutDashboard },
-  { href: "/dasher-readiness", label: "Dasher Readiness", icon: Users },
-  { href: "/workflow", label: "Workflow Harness", icon: GitBranch },
-  { href: "/metrics", label: "Metrics", icon: BarChart3 },
-  { href: "/architecture", label: "Architecture", icon: Network },
-  { href: "/spec", label: "Product Spec", icon: FileText },
+  { href: "/", label: "Overview", icon: Zap, external: false },
+  { href: "/dashboard", label: "Operations", icon: LayoutDashboard, external: false },
+  { href: "/dasher-readiness", label: "Dasher Readiness", icon: Users, external: false },
+  { href: "/workflow", label: "Workflow Harness", icon: GitBranch, external: false },
+  { href: "/metrics", label: "Metrics", icon: BarChart3, external: false },
+  { href: "/architecture", label: "Architecture", icon: Network, external: false },
+  { href: "/spec", label: "Product Spec", icon: FileText, external: false },
+  { href: "/wireframe.html", label: "Wireframe", icon: PenLine, external: true },
 ];
 
 export function Nav() {
@@ -46,10 +48,24 @@ export function Nav() {
 
           {/* Links */}
           <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
-            {navItems.map(({ href, label, icon: Icon }) => {
+            {navItems.map(({ href, label, icon: Icon, external }) => {
               const active =
-                href === "/" ? pathname === "/" : pathname.startsWith(href);
-              return (
+                !external && (href === "/" ? pathname === "/" : pathname.startsWith(href));
+              return external ? (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
+                    "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
+                  <span className="hidden lg:block">{label}</span>
+                </a>
+              ) : (
                 <Link
                   key={href}
                   href={href}
