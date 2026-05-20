@@ -138,6 +138,15 @@ export default function LandingPage() {
           >
             Read the Product Spec <ArrowRight className="h-4 w-4" />
           </Link>
+          <a
+            href="/wireframe.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+          >
+            <PenLine className="h-4 w-4" />
+            View Wireframe
+          </a>
         </div>
       </section>
 
